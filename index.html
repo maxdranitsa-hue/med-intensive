@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Интенсив для медицины — 17 мая 2026</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:        #0d1017;
+      --surface:   #13161f;
+      --card:      #181c27;
+      --card-hover:#1e2233;
+      --border:    #252838;
+      --border-active: #3b82f6;
+      --text:      #e2e8f0;
+      --muted:     #8892a4;
+      --accent:    #3b82f6;
+      --accent-dim:#1e3a5f;
+      --green:     #22c55e;
+      --arrow:     #4a5068;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,16,23,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 60px;
+    }
+    .nav-logo {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--text);
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: .02em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: .02em;
+      transition: opacity .2s;
+    }
+    .nav-cta:hover { opacity: .85; }
+
+    /* ── HERO ── */
+    .hero {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 96px 24px 72px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(59,130,246,.35);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+    h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      margin-bottom: 20px;
+    }
+    h1 em { color: var(--accent); font-style: normal; }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+    }
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 56px;
+    }
+    .hero-meta strong { color: var(--text); }
+    .hero-meta .dot { color: var(--border); }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--card);
+    }
+    .stat {
+      flex: 1;
+      padding: 28px 24px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -.02em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-label { font-size: 13px; color: var(--muted); }
+
+    /* ── SECTION ── */
+    section { max-width: 960px; margin: 0 auto; padding: 80px 24px; }
+    .section-header { margin-bottom: 48px; }
+    .section-header h2 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      margin-bottom: 10px;
+    }
+    .section-header p { font-size: 15px; color: var(--muted); max-width: 560px; }
+
+    /* ── PIPELINE ── */
+    .pipeline { display: flex; flex-direction: column; align-items: center; gap: 0; }
+    .arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px 0;
+    }
+    .arrow-line {
+      width: 2px;
+      height: 28px;
+      background: linear-gradient(to bottom, var(--arrow), var(--arrow));
+    }
+    .arrow-head {
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid var(--arrow);
+    }
+
+    .phase-card {
+      width: 100%;
+      max-width: 640px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 40px;
+      text-align: center;
+      transition: border-color .2s;
+    }
+    .phase-card.active {
+      border-color: var(--border-active);
+      box-shadow: 0 0 0 1px rgba(59,130,246,.2), 0 8px 32px rgba(59,130,246,.08);
+    }
+    .phase-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .phase-icon { font-size: 36px; margin-bottom: 14px; }
+    .phase-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .phase-card p { font-size: 14px; color: var(--muted); line-height: 1.65; max-width: 480px; margin: 0 auto; }
+
+    /* ── ROUND BADGE ── */
+    .round-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 20px 0 12px;
+    }
+    .round-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* ── AGENT GRID ── */
+    .agent-grid-wrap {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .agent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      border-bottom: 1px solid var(--border);
+    }
+    .agent-card {
+      padding: 18px 14px 16px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .agent-card:last-child { border-right: none; }
+    .agent-icon { font-size: 24px; }
+    .agent-name { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .agent-sub { font-size: 11px; color: var(--muted); }
+
+    /* ── STRATEGIES ── */
+    .strategies {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .strategy-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+    }
+    .strategy-icon { font-size: 32px; margin-bottom: 20px; display: block; }
+    .strategy-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+    .strategy-card > p { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
+    .strategy-count {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .strategy-items { list-style: none; display: flex; flex-direction: column; gap: 0; }
+    .strategy-items li {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .strategy-items li:last-child { border-bottom: none; }
+    .strategy-items li::before {
+      content: '→';
+      color: var(--accent);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* ── SCORING ── */
+    .scoring-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .score-icon { font-size: 22px; flex-shrink: 0; width: 36px; text-align: center; }
+    .score-info { flex: 1; }
+    .score-name { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .score-desc { font-size: 12px; color: var(--muted); }
+    .score-bar-wrap { width: 140px; flex-shrink: 0; }
+    .score-pct { font-size: 13px; font-weight: 700; color: var(--accent); text-align: right; margin-bottom: 4px; }
+    .score-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .score-bar-fill { height: 100%; background: var(--accent); border-radius: 2px; }
+
+    /* ── OUTPUT ── */
+    .output-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .output-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 22px;
+    }
+    .output-card .output-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+    .output-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .output-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      padding: 80px 24px 100px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .cta-section h2 { font-size: 32px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 14px; }
+    .cta-section p { font-size: 16px; color: var(--muted); margin-bottom: 36px; }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 16px 40px;
+      border-radius: 12px;
+      text-decoration: none;
+      letter-spacing: .01em;
+      transition: opacity .2s, transform .15s;
+    }
+    .cta-btn:hover { opacity: .88; transform: translateY(-1px); }
+    .cta-note { font-size: 13px; color: var(--muted); margin-top: 16px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer strong { color: var(--text); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 960px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">8<span>Digital</span></div>
+  <div class="nav-links">
+    <a href="#">О программе</a>
+    <a href="#">Блоки</a>
+    <a href="#">Для кого</a>
+    <a href="#">Результаты</a>
+  </div>
+  <button class="nav-cta">Записаться</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">17 мая 2026 · Москва · Офлайн</div>
+  <h1>AI-Интенсив<br/>для <em>медицины</em></h1>
+  <p class="hero-sub">Два дня глубокой работы с AI-инструментами под задачи медицинского бизнеса. Без теории ради теории — только то, что работает в клинике.</p>
+  <div class="hero-meta">
+    <strong>📍 Москва</strong>
+    <span class="dot">·</span>
+    <strong>17 мая 2026</strong>
+    <span class="dot">·</span>
+    Офлайн, 2 дня
+  </div>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">2<span> дня</span></div>
+      <div class="stat-label">Интенсивной работы</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">40<span>+</span></div>
+      <div class="stat-label">AI-инструментов</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">12<span>+</span></div>
+      <div class="stat-label">Медицинских кейсов</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">30<span>→</span></div>
+      <div class="stat-label">Участников максимум</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<!-- PIPELINE -->
+<section>
+  <div class="section-header">
+    <h2>Программа интенсива</h2>
+    <p>Каждый блок — конкретные инструменты и сценарии применения в медицинском бизнесе</p>
+  </div>
+
+  <div class="pipeline">
+
+    <!-- Phase 0 -->
+    <div class="phase-card">
+      <div class="phase-label">БЛОК 0 · ДЕНЬ 1, УТРО</div>
+      <div class="phase-icon">🧭</div>
+      <h3>Диагностика и карта возможностей</h3>
+      <p>Разбираем конкретные процессы участников. Составляем карту точек, где AI даёт максимальный эффект в вашей клинике или медицинской сети.</p>
+    </div>
+
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- Phase 1 active -->
+    <div class="phase-card active">
+      <div class="phase-label">БЛОК 1 · ДЕНЬ 1, ПЕРВАЯ ПОЛОВИНА</div>
+      <div class="phase-icon">🤖</div>
+      <h3>AI в клинических процессах</h3>
+      <p>Автоматизация медицинской документации, AI-ассистенты для врачей, поддержка принятия клинических решений. Разбор реальных кейсов внедрения.</p>
+    </div>
+
+    <div class="round-badge">РАУНД 1 — КЛИНИЧЕСКИЕ ПРОЦЕССЫ</div>
+    <p class="round-desc">9 инструментов работают параллельно. Каждый закрывает конкретную задачу медицинского отдела.</p>
+
+    <div class="agent-grid-wrap">
+      <div class="agent-grid">
+        <div class="agent-card">
+          <div class="agent-icon">📋</div>
+          <div class="agent-name">Документация</div>
+          <div class="agent-sub">Автозаполнение карт</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-icon">🩺</div>
+          <div class="agent-name">Диагностика</div>
+          <div class="agent-sub">AI-ассистент врача</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-icon">📞</div>
+          <div class="agent-name">Колл-центр</div>
+          <div class="agent-sub">Запись и напоминания</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-icon">💊</div>
+          <div class="agent-name">Фармация</div>
+          <div class="agent-sub">Управление запасами</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-icon">📊</div>
+          <div class="agent-name">Аналитика</div>
+          <div class="agent-sub">Метрики клиники</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-icon">🔒</div>
+          <div class="agent-name">Безопасность</div>
+          <div class="agent-sub">Защита данных</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-icon">📱</div>
+          <div class="agent-name">Телемедицина</div>
+          <div class="agent-sub">Цифровые каналы</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-icon">🏥</div>
+          <div class="agent-name">Стандарты</div>
+          <div class="agent-sub">Соответствие НПА</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-icon">💰</div>
+          <div class="agent-name">Монетизация</div>
+          <div class="agent-sub">Новые доходы</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- Phase 2 -->
+    <div class="phase-card">
+      <div class="phase-label">БЛОК 2 · ДЕНЬ 1, ВТОРАЯ ПОЛОВИНА</div>
+      <div class="phase-icon">⚙️</div>
+      <h3>Автоматизация административных задач</h3>
+      <p>Запись пациентов, напоминания, работа с отзывами, HR-процессы, отчётность. Строим рабочие автоматизации прямо на интенсиве.</p>
+    </div>
+
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- Phase 3 -->
+    <div class="phase-card">
+      <div class="phase-label">БЛОК 3 · ДЕНЬ 2, УТРО</div>
+      <div class="phase-icon">🗺️</div>
+      <h3>Дорожная карта внедрения</h3>
+      <p>Каждый участник формирует персональный план внедрения AI в свою компанию: приоритеты, инструменты, сроки, исполнители.</p>
+    </div>
+
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- Phase 4 -->
+    <div class="phase-card">
+      <div class="phase-label">БЛОК 4 · ДЕНЬ 2, ФИНАЛ</div>
+      <div class="phase-icon">🚀</div>
+      <h3>Воркшоп и защита планов</h3>
+      <p>Участники презентуют дорожные карты. Разбираем барьеры внедрения, считаем ROI, договариваемся о поддержке после интенсива.</p>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- STRATEGIES -->
+<section>
+  <div class="section-header">
+    <h2>Три формата участия</h2>
+    <p>Каждый трек заточен под конкретную роль — чтобы вы получили максимум от своей позиции</p>
+  </div>
+
+  <div class="strategies">
+
+    <div class="strategy-card">
+      <span class="strategy-icon">🏥</span>
+      <h3>Владельцы клиник</h3>
+      <p>Понимаете, куда двигаться с AI, сколько это стоит и какой ROI ожидать. Уходите с конкретным планом.</p>
+      <div class="strategy-count">Трек А — стратегический</div>
+      <ul class="strategy-items">
+        <li>Оценка точек автоматизации</li>
+        <li>ROI-расчёт по каждому блоку</li>
+        <li>Приоритизация внедрений</li>
+        <li>Выбор команды и инструментов</li>
+        <li>Управление AI-проектами</li>
+        <li>Контроль результатов</li>
+      </ul>
+    </div>
+
+    <div class="strategy-card">
+      <span class="strategy-icon">👨‍⚕️</span>
+      <h3>Главврачи и управленцы</h3>
+      <p>Внедряете AI в клинические и операционные процессы без сопротивления персонала и регуляторных рисков.</p>
+      <div class="strategy-count">Трек Б — операционный</div>
+      <ul class="strategy-items">
+        <li>AI в документировании</li>
+        <li>Маршрутизация пациентов</li>
+        <li>Мотивация медперсонала</li>
+        <li>Соответствие требованиям</li>
+        <li>Обучение сотрудников</li>
+        <li>KPI и метрики качества</li>
+      </ul>
+    </div>
+
+    <div class="strategy-card">
+      <span class="strategy-icon">📈</span>
+      <h3>Директора медсетей</h3>
+      <p>Масштабируете AI-решения на несколько клиник, выстраиваете единую инфраструктуру данных и автоматизации.</p>
+      <div class="strategy-count">Трек В — масштаб</div>
+      <ul class="strategy-items">
+        <li>Централизованная аналитика</li>
+        <li>Унификация процессов</li>
+        <li>Data-платформа для сети</li>
+        <li>Управление изменениями</li>
+        <li>Vendor-стратегия</li>
+        <li>Governance и риски</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SCORING -->
+<section>
+  <div class="section-header">
+    <h2>Критерии отбора кейсов</h2>
+    <p>Каждый разбираемый кейс оцениваем по 6 параметрам — берём только то, что даёт реальный эффект</p>
+  </div>
+
+  <div class="scoring-grid">
+    <div class="score-row">
+      <div class="score-icon">⚡</div>
+      <div class="score-info">
+        <div class="score-name">Скорость внедрения</div>
+        <div class="score-desc">Можно запустить за 2–4 недели без долгих интеграций</div>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-pct">25%</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:25%"></div></div>
+      </div>
+    </div>
+    <div class="score-row">
+      <div class="score-icon">💰</div>
+      <div class="score-info">
+        <div class="score-name">Экономический эффект</div>
+        <div class="score-desc">Измеримое сокращение затрат или рост выручки</div>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-pct">25%</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:25%"></div></div>
+      </div>
+    </div>
+    <div class="score-row">
+      <div class="score-icon">🔒</div>
+      <div class="score-info">
+        <div class="score-name">Безопасность данных</div>
+        <div class="score-desc">Соответствие 152-ФЗ и требованиям Минздрава</div>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-pct">20%</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:20%"></div></div>
+      </div>
+    </div>
+    <div class="score-row">
+      <div class="score-icon">👥</div>
+      <div class="score-info">
+        <div class="score-name">Принятие персоналом</div>
+        <div class="score-desc">Низкое сопротивление при внедрении в медколлективе</div>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-pct">15%</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:15%"></div></div>
+      </div>
+    </div>
+    <div class="score-row">
+      <div class="score-icon">📊</div>
+      <div class="score-info">
+        <div class="score-name">Измеримость результата</div>
+        <div class="score-desc">Чёткие метрики до и после, которые можно отследить</div>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-pct">10%</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:10%"></div></div>
+      </div>
+    </div>
+    <div class="score-row">
+      <div class="score-icon">🔗</div>
+      <div class="score-info">
+        <div class="score-name">Масштабируемость</div>
+        <div class="score-desc">Работает как в одной клинике, так и в сети</div>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-pct">5%</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:5%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- OUTPUT -->
+<section>
+  <div class="section-header">
+    <h2>Что вы получите</h2>
+    <p>Конкретные материалы и инструменты, с которыми уходите после двух дней</p>
+  </div>
+
+  <div class="output-grid">
+    <div class="output-card">
+      <span class="output-icon">🗺️</span>
+      <h4>Дорожная карта</h4>
+      <p>Персональный план внедрения AI в вашу клинику: приоритеты, сроки, ответственные, бюджет.</p>
+    </div>
+    <div class="output-card">
+      <span class="output-icon">📦</span>
+      <h4>Набор инструментов</h4>
+      <p>Подборка из 40+ AI-инструментов с описанием применения в медицинском бизнесе.</p>
+    </div>
+    <div class="output-card">
+      <span class="output-icon">📋</span>
+      <h4>Чек-листы внедрения</h4>
+      <p>Пошаговые инструкции по запуску каждого типа автоматизации в клинике.</p>
+    </div>
+    <div class="output-card">
+      <span class="output-icon">🔢</span>
+      <h4>ROI-калькулятор</h4>
+      <p>Excel-модель для расчёта окупаемости AI-проектов под параметры вашей организации.</p>
+    </div>
+    <div class="output-card">
+      <span class="output-icon">👥</span>
+      <h4>Закрытое сообщество</h4>
+      <p>Доступ в чат участников — обмен опытом, ответы на вопросы, новые кейсы из практики.</p>
+    </div>
+    <div class="output-card">
+      <span class="output-icon">🎯</span>
+      <h4>Follow-up сессия</h4>
+      <p>Групповой разбор через 30 дней — что запустили, какие барьеры возникли, как их снять.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>17 мая 2026, Москва</h2>
+  <p>Места ограничены — максимум 30 участников, чтобы сохранить глубину разбора каждого кейса.</p>
+  <a href="#" class="cta-btn">Оставить заявку →</a>
+  <p class="cta-note">Или напишите в Telegram: <strong>@maxdranitsa</strong></p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span><strong>8 Digital</strong> — внедрение AI в бизнес</span>
+  <span>AI-Интенсив для медицины · Май 2026</span>
+  <span>Максим Драница</span>
+</footer>
+
+</body>
+</html>
